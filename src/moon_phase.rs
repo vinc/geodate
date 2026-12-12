@@ -35,16 +35,18 @@ fn get_time_of(phase: MoonPhase, lunation_number: f64) -> i64 {
 
     // Sun's mean anomaly at time JDE
     let s =  2.5534
-           + 29.105_356_7  * k
-           -  0.000_001_4  * t.powi(2)
-           -  0.000_000_11 * t.powi(3);
+          + 29.105_356_7  * k
+          -  0.000_001_4  * t.powi(2)
+          -  0.000_000_11 * t.powi(3);
+    let s = (s.rem(360.0) + 360.0).rem(360.0);
 
     // Moon's mean anomaly
     let m = 201.5643
-           + 385.816_935_28  * k
-           +   0.010_758_2   * t.powi(2)
-           +   0.000_012_38  * t.powi(3)
-           -   0.000_000_058 * t.powi(4);
+          + 385.816_935_28  * k
+          +   0.010_758_2   * t.powi(2)
+          +   0.000_012_38  * t.powi(3)
+          -   0.000_000_058 * t.powi(4);
+    let m = (m.rem(360.0) + 360.0).rem(360.0);
 
     // Moon's argument of latitude
     let f = 160.7108
@@ -52,17 +54,13 @@ fn get_time_of(phase: MoonPhase, lunation_number: f64) -> i64 {
           -   0.001_611_8   * t.powi(2)
           -   0.000_002_27  * t.powi(3)
           +   0.000_000_011 * t.powi(4);
+    let f = (f.rem(360.0) + 360.0).rem(360.0);
 
     // Longitude of the ascending node of the lunar orbit
     let o = 124.7746
           - 1.563_755_88 * k
           + 0.002_0672   * t.powi(2)
           + 0.000_002_15 * t.powi(3);
-
-    let e = (e.rem(360.0) + 360.0).rem(360.0);
-    let s = (s.rem(360.0) + 360.0).rem(360.0);
-    let m = (m.rem(360.0) + 360.0).rem(360.0);
-    let f = (f.rem(360.0) + 360.0).rem(360.0);
     let o = (o.rem(360.0) + 360.0).rem(360.0);
 
     let jde = 2_451_550.097_660
